@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My first project (copy) (copy)</title>
+<style>
+
+</style>
+</head>
+<body>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07101b">
+<meta name="description" content="FALCON2X SECURITY SERVICES — Professional security solutions, access control, risk assessment, surveillance support and security consulting.">
+<title>FALCON2X SECURITY SERVICES | Protection Without Compromise</title>
+
+<!-- Use your uploaded logo as the favicon -->
+<link rel="icon" type="image/jpeg" href="https://app.tanimawoai.com/api/codelab/img/aa25717405d4b9a3.jpg">
+
+<style>
+:root {
+  --bg: #07101b;
+  --bg2: #0a1725;
+  --panel: rgba(16, 32, 49, .78);
+  --line: rgba(178, 207, 235, .15);
+  --white: #f4f8fc;
+  --muted: #a7b6c8;
+  --blue: #4bbcff;
+  --cyan: #83f0ff;
+  --gold: #e5bd78;
+  --green: #67edc0;
+  --radius: 22px;
+  --shadow: 0 24px 75px rgba(0,0,0,.34);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 95px;
+}
+
+body {
+  margin: 0;
+  color: var(--white);
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(27, 95, 151, .13), transparent 36%),
+    radial-gradient(ellipse at 90% 48%, rgba(22, 95, 107, .10), transparent 35%),
+    var(--bg);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+body.menu-open { overflow: hidden; }
+
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { color: inherit; }
+img { display: block; max-width: 100%; }
+section { position: relative; }
+::selection { background: #4bbcff; color: #06101a; }
+
+.container {
+  width: min(1180px, calc(100% - 44px));
+  margin-inline: auto;
+}
+
+.section {
+  padding: 110px 0;
+}
+
+.section-heading {
+  margin-bottom: 48px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cyan);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--cyan);
+}
+
+h1, h2, h3, p { margin-top: 0; }
+
+h1, h2, h3 {
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+
+h1 {
+  font-size: clamp(2.7rem, 6.5vw, 6rem);
+  margin: 23px 0;
+}
+
+h2 {
+  font-size: clamp(2rem, 4.2vw, 3.65rem);
+  margin: 17px 0;
+}
+
+h3 { font-size: 1.3rem; }
+
+p { color: var(--muted); }
+
+.gradient-text {
+  color: var(--cyan);
+  background: linear-gradient(110deg, #f4f8fc 0%, #83f0ff 35%, #55aaff 68%, #e5bd78 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+  animation: gradientFlow 7s linear infinite;
+}
+
+@keyframes gradientFlow {
+  to { background-position: 200% center; }
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 11px;
+  min-height: 50px;
+  padding: 13px 23px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 750;
+  font-size: .9rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform .25s, box-shadow .25s, background .25s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn-primary {
+  color: #04111c;
+  background: linear-gradient(115deg, #a2f3ff, #4bbcff 58%, #9bceff);
+  box-shadow: 0 9px 30px rgba(75,188,255,.19);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 12px 38px rgba(75,188,255,.35);
+}
+
+.btn-outline {
+  color: var(--white);
+  background: rgba(255,255,255,.035);
+  border-color: var(--line);
+}
+
+.btn-outline:hover {
+  background: rgba(75,188,255,.09);
+  border-color: rgba(131,240,255,.55);
+}
+
+.icon-arrow { font-size: 1.2rem; }
+
+.glass {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow);
+}
+
+/* Sticky header and mobile navigation */
+.header {
+  position: fixed;
+  z-index: 1000;
+  inset: 0 0 auto;
+  border-bottom: 1px solid transparent;
+  transition: background .3s, border-color .3s, box-shadow .3s;
+}
+
+.header.scrolled {
+  background: rgba(5, 13, 23, .91);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-color: var(--line);
+  box-shadow: 0 10px 35px rgba(0,0,0,.2);
+}
+
+.nav {
+  min-height: 82px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 47px;
+  height: 47px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #fff;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  display: flex;
+  flex-direction: column;
+  font-weight: 900;
+  font-size: 1.02rem;
+  letter-spacing: .075em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.brand-name small {
+  margin-top: 4px;
+  font-size: .57rem;
+  letter-spacing: .15em;
+  color: var(--muted);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(13px, 2.3vw, 29px);
+}
+
+.nav-links > a:not(.btn) {
+  color: #c0ccda;
+  font-size: .84rem;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: color .2s;
+}
+
+.nav-links > a:not(.btn):hover,
+.nav-links > a.active { color: var(--cyan); }
+
+.nav-links .btn {
+  min-height: 43px;
+  padding: 10px 15px;
+  font-size: .8rem;
+}
+
+.menu-toggle {
+  display: none;
+  width: 45px;
+  height: 45px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.04);
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 19px;
+  height: 2px;
+  margin: 5px auto;
+  background: var(--white);
+  transition: transform .25s, opacity .25s;
+}
+
+.menu-toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Hero canvas and layered depth */
+.hero {
+  min-height: 100svh;
+  padding: 140px 0 75px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#heroCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  opacity: .83;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(131,240,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(131,240,255,.035) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: linear-gradient(to bottom, black, transparent 94%);
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  align-items: center;
+  gap: 38px;
+}
+
+.hero-copy { position: relative; z-index: 2; }
+
+.hero-copy h1 {
+  max-width: none;
+  line-height: 1.02;
+}
+
+.hero-copy > p {
+  max-width: 590px;
+  font-size: clamp(1rem, 1.5vw, 1.13rem);
+  line-height: 1.9;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin: 30px 0;
+}
+
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #d4dfeb;
+  font-size: .82rem;
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 16px var(--green);
+  flex-shrink: 0;
+}
+
+.hero-visual {
+  position: relative;
+  min-height: 450px;
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+}
+
+.hero-orbit {
+  position: absolute;
+  width: min(430px, 95%);
+  aspect-ratio: 1;
+  border: 1px solid rgba(131,240,255,.17);
+  border-radius: 50%;
+  transform: rotateX(66deg) rotateZ(-22deg);
+  animation: orbit 18s linear infinite;
+}
+
+.hero-orbit::before,
+.hero-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(75,188,255,.2);
+  border-radius: 50%;
+}
+
+.hero-orbit::after {
+  inset: 26%;
+  border-color: rgba(229,189,120,.24);
+}
+
+@keyframes orbit {
+  to { transform: rotateX(66deg) rotateZ(338deg); }
+}
+
+.hero-image-frame {
+  position: relative;
+  width: min(355px, 83%);
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  padding: 1px;
+  background: linear-gradient(145deg, rgba(131,240,255,.7), rgba(75,188,255,.08), rgba(229,189,120,.45));
+  transform-style: preserve-3d;
+  transition: transform .2s ease-out;
+}
+
+.hero-image-inner {
+  position: absolute;
+  inset: 1px;
+  overflow: hidden;
+  border-radius: 19px;
+  background: #0b1927;
+}
+
+.hero-image-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .91;
+}
+
+.hero-image-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(4,12,22,.96), transparent 63%);
+}
+
+.hero-overlay-label {
+  position: absolute;
+  z-index: 1;
+  bottom: 24px;
+  left: 22px;
+  right: 22px;
+  transform: translateZ(35px);
+}
+
+.hero-overlay-label strong {
+  display: block;
+  font-size: 1.2rem;
+  letter-spacing: .04em;
+}
+
+.hero-overlay-label span {
+  color: var(--cyan);
+  font-size: .74rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.floating-chip {
+  position: absolute;
+  z-index: 3;
+  padding: 14px 17px;
+  border-radius: 12px;
+  background: rgba(9,24,39,.9);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 45px rgba(0,0,0,.25);
+  animation: float 5s ease-in-out infinite;
+}
+
+.floating-chip strong {
+  display: block;
+  font-size: .85rem;
+}
+
+.floating-chip small {
+  color: var(--muted);
+  font-size: .72rem;
+}
+
+.chip-one { top: 14%; right: 0; }
+.chip-two { bottom: 13%; left: -1%; animation-delay: -2.5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotateY(-5deg); }
+  50% { transform: translateY(-13px) rotateY(5deg); }
+}
+
+/* Scrolling ticker */
+.ticker {
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(255,255,255,.018);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  gap: 40px;
+  padding: 19px 0;
+  animation: ticker 32s linear infinite;
+}
+
+.ticker-track span {
+  color: #c4d2e0;
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  white-space: nowrap;
+}
+
+.ticker-track span::before {
+  content: "✦";
+  color: var(--gold);
+  margin-right: 40px;
+}
+
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .2s; }
+.reveal-delay-3 { transition-delay: .3s; }
+
+.section-heading p {
+  max-width: 680px;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+/* Statistics */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 52px;
+}
+
+.stat-card {
+  padding: 28px 23px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: linear-gradient(140deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+}
+
+.stat-number {
+  color: var(--cyan);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 850;
+  letter-spacing: -.055em;
+  line-height: 1.2;
+}
+
+.stat-card p {
+  margin: 10px 0 0;
+  font-size: .82rem;
+}
+
+/* Service cards with mouse tilt */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.tilt-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform .16s ease, border-color .3s, box-shadow .3s;
+}
+
+.service-card {
+  min-height: 295px;
+  padding: 31px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, rgba(18,38,58,.83), rgba(8,20,33,.93));
+}
+
+.tilt-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(131,240,255,.15), transparent 48%);
+  transition: opacity .3s;
+}
+
+.tilt-card:hover {
+  border-color: rgba(131,240,255,.4);
+  box-shadow: 0 24px 65px rgba(0,0,0,.25), 0 0 25px rgba(75,188,255,.08);
+}
+
+.tilt-card:hover::before { opacity: 1; }
+
+.service-icon {
+  width: 57px;
+  height: 57px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 25px;
+  color: var(--cyan);
+  border: 1px solid rgba(131,240,255,.24);
+  border-radius: 15px;
+  background: rgba(75,188,255,.075);
+  transform: translateZ(25px);
+}
+
+.service-icon svg { width: 27px; height: 27px; }
+
+.service-card h3 { transform: translateZ(18px); }
+.service-card p { font-size: .9rem; line-height: 1.85; }
+.card-link {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--cyan);
+  font-size: .82rem;
+  font-weight: 800;
+}
+
+/* Image-led solutions section */
+.solutions-layout {
+  display: grid;
+  grid-template-columns: .95fr 1.05fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.solution-image {
+  position: relative;
+  min-height: 460px;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--bg2);
+}
+
+.solution-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s;
+}
+
+.solution-image:hover img { transform: scale(1.05); }
+
+.solution-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(3,12,21,.55), transparent 55%);
+}
+
+.solution-image-label {
+  position: absolute;
+  z-index: 2;
+  left: 24px;
+  bottom: 22px;
+  font-weight: 800;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 26px 0 23px;
+}
+
+.tab-btn {
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255,255,255,.025);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: .8rem;
+  font-weight: 750;
+  transition: .25s;
+}
+
+.tab-btn[aria-selected="true"] {
+  color: var(--cyan);
+  border-color: rgba(131,240,255,.45);
+  background: rgba(75,188,255,.1);
+}
+
+.tab-panel h3 { font-size: 1.6rem; }
+.tab-panel p { line-height: 1.9; }
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 28px;
+  display: grid;
+  gap: 12px;
+}
+
+.check-list li {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  color: #d7e2ee;
+  font-size: .9rem;
+}
+
+.check-list li::before {
+  content: "✓";
+  color: var(--green);
+  font-weight: 900;
+}
+
+/* Gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+
+.gallery-item {
+  position: relative;
+  grid-column: span 4;
+  min-height: 265px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg2);
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gallery-item.wide { grid-column: span 8; }
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  min-height: 265px;
+  object-fit: cover;
+  transition: transform .65s;
+}
+
+.gallery-item:hover img { transform: scale(1.07); }
+
+.gallery-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 42px 20px 19px;
+  background: linear-gradient(transparent, rgba(3,10,18,.95));
+}
+
+.gallery-caption strong { display: block; }
+.gallery-caption small { color: #b9ccdc; }
+
+.gallery-item:focus-visible, .btn:focus-visible,
+button:focus-visible, a:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+/* Full-screen image viewer */
+.lightbox {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: rgba(1,6,12,.96);
+  backdrop-filter: blur(15px);
+}
+
+.lightbox.open { display: flex; }
+
+.lightbox img {
+  max-width: min(1100px, 95vw);
+  max-height: 83svh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 9px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  width: 47px;
+  height: 47px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.08);
+  border-radius: 50%;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.lightbox-caption {
+  position: absolute;
+  bottom: 18px;
+  color: var(--muted);
+  font-size: .85rem;
+  text-align: center;
+}
+
+/* Steps */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  counter-reset: steps;
+}
+
+.process-card {
+  counter-increment: steps;
+  padding: 25px;
+  border-top: 1px solid rgba(131,240,255,.3);
+  background: linear-gradient(180deg, rgba(75,188,255,.06), transparent);
+}
+
+.process-card::before {
+  content: "0" counter(steps);
+  display: block;
+  margin-bottom: 28px;
+  color: var(--cyan);
+  font-size: 1.9rem;
+  font-weight: 850;
+}
+
+.process-card p { font-size: .86rem; line-height: 1.85; }
+
+/* FAQ */
+.faq-layout {
+  display: grid;
+  grid-template-columns: .75fr 1.25fr;
+  gap: 55px;
+  align-items: start;
+}
+
+.faq-list { border-top: 1px solid var(--line); }
+
+.faq-item { border-bottom: 1px solid var(--line); }
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  padding: 22px 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-weight: 750;
+  font-size: .97rem;
+}
+
+.faq-plus {
+  color: var(--cyan);
+  font-size: 1.4rem;
+  transition: transform .25s;
+  flex-shrink: 0;
+}
+
+.faq-question[aria-expanded="true"] .faq-plus { transform: rotate(45deg); }
+
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .3s;
+}
+
+.faq-answer > div { overflow: hidden; }
+
+.faq-question[aria-expanded="true"] + .faq-answer {
+  grid-template-rows: 1fr;
+}
+
+.faq-answer p {
+  padding: 0 30px 19px 0;
+  margin: 0;
+  font-size: .91rem;
+  line-height: 1.9;
+}
+
+/* Contact */
+.contact-panel {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 50px;
+  padding: clamp(24px, 5vw, 58px);
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 0 0, rgba(75,188,255,.12), transparent 45%),
+    linear-gradient(135deg, rgba(18,38,58,.92), rgba(7,17,29,.96));
+}
+
+.contact-info p { line-height: 1.9; }
+
+.contact-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-top: 25px;
+  font-size: .87rem;
+  color: #d7e2ee;
+}
+
+.contact-detail span:first-child { color: var(--cyan); }
+
+.contact-form { display: grid; gap: 17px; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field { display: grid; gap: 8px; }
+
+.field label {
+  font-size: .81rem;
+  font-weight: 750;
+  color: #d9e4ef;
+}
+
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(178,207,235,.19);
+  border-radius: 9px;
+  padding: 14px;
+  color: var(--white);
+  background: rgba(1,9,17,.38);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(75,188,255,.09);
+}
+
+.field input::placeholder, .field textarea::placeholder { color: #7e90a4; }
+.field select option { color: white; background: #0a1725; }
+.field textarea { min-height: 135px; resize: vertical; }
+
+.form-error {
+  color: #ffb6ad;
+  font-size: .78rem;
+  min-height: 1em;
+}
+
+.form-status {
+  color: var(--green);
+  font-size: .87rem;
+  overflow-wrap: anywhere;
+}
+
+.privacy-note { font-size: .76rem; margin: 0; }
+
+/* Footer */
+.footer {
+  padding: 35px 0;
+  border-top: 1px solid var(--line);
+  background: rgba(0,0,0,.14);
+}
+
+.footer-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.footer p { margin: 0; font-size: .79rem; }
+.footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.footer-links a { color: #b7c6d6; font-size: .79rem; }
+.footer-links a:hover { color: var(--cyan); }
+
+.back-top {
+  position: fixed;
+  z-index: 800;
+  right: 22px;
+  bottom: 22px;
+  width: 45px;
+  height: 45px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(9,24,39,.9);
+  color: var(--cyan);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: .25s;
+}
+
+.back-top.show { opacity: 1; pointer-events: auto; transform: none; }
+
+@media (min-width: 1500px) {
+  .container { width: min(1280px, calc(100% - 60px)); }
+}
+
+@media (max-width: 980px) {
+  .nav-links {
+    gap: 13px;
+  }
+  .nav-links > a:not(.btn) { font-size: .77rem; }
+  .brand-name { font-size: .89rem; }
+  .brand-logo { width: 41px; height: 41px; }
+  .hero-layout { grid-template-columns: 1fr  .8fr; gap: 15px; }
+  .hero-visual { min-height: 390px; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .solutions-layout { gap: 35px; }
+  .contact-panel { gap: 30px; }
+  .process-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .container { width: min(100% - 32px, 560px); }
+  .section { padding: 78px 0; }
+  .nav { min-height: 72px; }
+  .brand { gap: 9px; }
+  .brand-name { font-size: .86rem; }
+  .brand-name small { font-size: .52rem; }
+  .brand-logo { width: 41px; height: 41px; }
+  .menu-toggle { display: block; flex-shrink: 0; }
+
+  .nav-links {
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 28px 25px 40px;
+    background: rgba(5,13,23,.98);
+    backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    overflow-y: auto;
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform .35s ease, visibility .35s;
+  }
+
+  .nav-links.open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .nav-links > a:not(.btn) {
+    font-size: 1.08rem;
+    padding: 17px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-links .btn {
+    margin-top: 22px;
+    min-height: 53px;
+    font-size: .92rem;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 125px 0 65px;
+  }
+
+  .hero-layout { grid-template-columns: 1fr; }
+  .hero-copy h1 { font-size: clamp(2.7rem, 10vw, 4.8rem); }
+  .hero-copy > p { font-size: 1rem; }
+  .hero-visual { min-height: 400px; margin-top: 4px; }
+  .hero-image-frame { width: min(320px, 75%); }
+  .chip-one { right: 0; }
+  .chip-two { left: 0; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 34px; }
+  .stat-card { padding: 22px 17px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .service-card { min-height: auto; padding: 26px; }
+  .solutions-layout, .faq-layout, .contact-panel { grid-template-columns: 1fr; }
+  .solution-image { min-height: 350px; }
+  .gallery-item, .gallery-item.wide { grid-column: span 6; }
+  .gallery-item, .gallery-item img { min-height: 225px; }
+  .process-grid { grid-template-columns: repeat(2, 1fr); }
+  .faq-layout { gap: 22px; }
+  .contact-panel { gap: 25px; padding: 25px 20px; }
+  .footer-layout { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 430px) {
+  .container { width: calc(100% - 28px); }
+  .brand-name { font-size: .77rem; letter-spacing: .04em; }
+  .brand-name small { font-size: .48rem; letter-spacing: .1em; }
+  .hero-actions { align-items: stretch; flex-direction: column; }
+  .hero-actions .btn { width: 100%; }
+  .hero-visual { min-height: 350px; }
+  .floating-chip { padding: 11px 12px; }
+  .floating-chip strong { font-size: .75rem; }
+  .floating-chip small { font-size: .66rem; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .gallery-grid { gap: 10px; }
+  .gallery-item, .gallery-item.wide { grid-column: span 12; }
+  .gallery-item, .gallery-item img { min-height: 235px; }
+  .process-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .tabs { gap: 6px; }
+  .tab-btn { padding: 10px 11px; }
+  .footer-links { gap: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  #heroCanvas { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header" id="siteHeader">
+  <div class="container nav">
+    <a href="#home" class="brand" aria-label="FALCON2X Security Services home">
+      <img class="brand-logo" src="https://app.tanimawoai.com/api/codelab/img/aa25717405d4b9a3.jpg" alt="FALCON2X logo">
+      <span class="brand-name">
+        FALCON2X
+        <small>SECURITY SERVICES</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#faq">FAQs</a>
+      <a class="btn btn-primary" href="mailto:YOUR-BUSINESS-EMAIL@example.com?subject=Website%20Enquiry">Get in touch <span>↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero: canvas particles respond to pointer movement -->
+  <section class="hero" id="home">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-grid"></div>
+
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <span class="eyebrow">Security. Strategy. Confidence.</span>
+        <h1>Protection<br>without <span class="gradient-text" id="typingText">compromise.</span></h1>
+        <p>
+          A more considered approach to security. FALCON2X SECURITY SERVICES
+          helps organisations and property owners strengthen protection,
+          manage risk and create safer environments through professional,
+          dependable security solutions.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Discuss your security needs <span class="icon-arrow">↗</span></a>
+          <a class="btn btn-outline" href="#services">Explore our services <span class="icon-arrow">→</span></a>
+        </div>
+        <div class="hero-note">
+          <span class="live-dot"></span>
+          <span>Preparedness first. Professionalism always.</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" id="heroVisual" aria-label="FALCON2X security visual">
+        <div class="hero-orbit"></div>
+        <div class="hero-image-frame" id="heroImageFrame">
+          <div class="hero-image-inner">
+            <img src="https://app.tanimawoai.com/api/codelab/img/107b831314c77269.jpg" alt="FALCON2X security operations visual">
+            <div class="hero-overlay-label">
+              <span>Confidence by design</span>
+              <strong>Ready. Alert. Professional.</strong>
+            </div>
+          </div>
+        </div>
+        <div class="floating-chip chip-one">
+          <strong>Risk-aware protection</strong>
+          <small>Built around your environment</small>
+        </div>
+        <div class="floating-chip chip-two">
+          <strong>◈ Strategic thinking</strong>
+          <small>Practical security planning</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="Our areas of focus">
+    <div class="ticker-track" aria-hidden="true">
+      <span>SECURITY CONSULTING</span><span>ACCESS CONTROL</span><span>RISK ASSESSMENT</span><span>SURVEILLANCE SUPPORT</span><span>PROFESSIONAL SERVICE</span>
+      <span>SECURITY CONSULTING</span><span>ACCESS CONTROL</span><span>RISK ASSESSMENT</span><span>SURVEILLANCE SUPPORT</span><span>PROFESSIONAL SERVICE</span>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Who we are</span>
+        <h2>Security built around <span class="gradient-text">what matters.</span></h2>
+        <p>
+          Effective security starts with understanding people, places and potential
+          vulnerabilities. We take a structured, professional approach to helping
+          clients make informed decisions about protection.
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card reveal">
+          <div class="stat-number"><span class="count" data-target="24">0</span><span>/7</span></div>
+          <p>Security-conscious mindset</p>
+        </article>
+        <article class="stat-card reveal reveal-delay-1">
+          <div class="stat-number"><span class="count" data-target="3">0</span><span>D</span></div>
+          <p>Assess. Plan. Protect.</p>
+        </article>
+        <article class="stat-card reveal reveal-delay-2">
+          <div class="stat-number"><span class="count" data-target="100">0</span><span>%</span></div>
+          <p>Commitment to professionalism</p>
+        </article>
+        <article class="stat-card reveal reveal-delay-3">
+          <div class="stat-number"><span class="count" data-target="1">0</span><span> team</span></div>
+          <p>Focused on your requirements</p>
+        </article>
+      </div>
+      <p class="privacy-note reveal" style="margin-top:16px">
+        These figures communicate service principles, not independently verified company performance statistics.
+      </p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services" style="background:linear-gradient(180deg,transparent,rgba(16,37,56,.24),transparent)">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="eyebrow">What we do</span>
+        <h2>Professional services.<br><span class="gradient-text">Purposeful protection.</span></h2>
+        <p>Explore security support designed to help you understand risks, improve procedures and make your environment more secure.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card tilt-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 20 6v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+          </div>
+          <h3>Security Consulting</h3>
+          <p>Practical guidance to help businesses and property owners review security arrangements, identify gaps and plan improvements.</p>
+          <a class="card-link" href="#contact">Discuss your requirements <span>↗</span></a>
+        </article>
+
+        <article class="service-card tilt-card reveal reveal-delay-1">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="9" r="2"/><path d="M8 16c.8-2.5 7.2-2.5 8 0M12 11v2"/></svg>
+          </div>
+          <h3>Access Control Planning</h3>
+          <p>Improve how people enter, move through and exit your premises with clear access procedures and appropriate controls.</p>
+          <a class="card-link" href="#contact">Plan better access <span>↗</span></a>
+        </article>
+
+        <article class="service-card tilt-card reveal reveal-delay-2">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7v7M7 10.5h7"/></svg>
+          </div>
+          <h3>Risk Assessment</h3>
+          <p>Identify potential vulnerabilities, assess exposure and prioritise proportionate measures that suit your operating environment.</p>
+          <a class="card-link" href="#contact">Review your risks <span>↗</span></a>
+        </article>
+
+        <article class="service-card tilt-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="13" height="11" rx="2"/><path d="m16 11 5-3v9l-5-3M7 4h5"/></svg>
+          </div>
+          <h3>Surveillance Support</h3>
+          <p>Explore suitable monitoring arrangements, camera coverage considerations and procedures that support responsible oversight.</p>
+          <a class="card-link" href="#contact">Explore monitoring <span>↗</span></a>
+        </article>
+
+        <article class="service-card tilt-card reveal reveal-delay-1">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V8l8-5 8 5v12M8 20v-6h8v6M9 9h.01M15 9h.01"/></svg>
+          </div>
+          <h3>Premises Security</h3>
+          <p>Consider physical security, entry points, lighting, movement patterns and operating procedures for your property.</p>
+          <a class="card-link" href="#contact">Secure your premises <span>↗</span></a>
+        </article>
+
+        <article class="service-card tilt-card reveal reveal-delay-2">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg>
+          </div>
+          <h3>Security Procedures</h3>
+          <p>Develop clearer routines for incident reporting, visitor handling, escalation, emergency readiness and daily checks.</p>
+          <a class="card-link" href="#contact">Improve procedures <span>↗</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive service tabs -->
+  <section class="section" id="solutions">
+    <div class="container solutions-layout">
+      <div class="solution-image reveal">
+        <img src="https://app.tanimawoai.com/api/codelab/img/020086e67978df30.jpg" alt="Security planning and protection environment" loading="lazy">
+        <div class="solution-image-label">A clearer view of security.</div>
+      </div>
+
+      <div class="reveal">
+        <span class="eyebrow">Our approach</span>
+        <h2>Understand the risk.<br><span class="gradient-text">Strengthen the response.</span></h2>
+        <p>Different environments require different priorities. Choose an area below to learn how a structured approach can help.</p>
+
+        <div class="tabs" role="tablist" aria-label="Security solution categories">
+          <button class="tab-btn" role="tab" id="tab-business" aria-selected="true" aria-controls="panel-business" data-tab="business">Business</button>
+          <button class="tab-btn" role="tab" id="tab-property" aria-selected="false" aria-controls="panel-property" data-tab="property" tabindex="-1">Property</button>
+          <button class="tab-btn" role="tab" id="tab-operations" aria-selected="false" aria-controls="panel-operations" data-tab="operations" tabindex="-1">Operations</button>
+        </div>
+
+        <div class="tab-panel" id="panel-business" role="tabpanel" aria-labelledby="tab-business">
+          <h3>Security for business environments</h3>
+          <p>Support business continuity by reviewing workplace entry procedures, visitor handling, incident reporting and risk priorities.</p>
+          <ul class="check-list">
+            <li>Review existing security arrangements</li>
+            <li>Identify practical areas for improvement</li>
+            <li>Align procedures with business operations</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="panel-property" role="tabpanel" aria-labelledby="tab-property" hidden>
+          <h3>Security for homes and properties</h3>
+          <p>Assess your property's physical layout and daily routines to identify opportunities for better protection.</p>
+          <ul class="check-list">
+            <li>Review doors, access points and boundaries</li>
+            <li>Consider lighting and monitoring coverage</li>
+            <li>Improve visitor and incident procedures</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="panel-operations" role="tabpanel" aria-labelledby="tab-operations" hidden>
+          <h3>Security for daily operations</h3>
+          <p>Make security responsibilities clearer with consistent checks, defined reporting lines and documented procedures.</p>
+          <ul class="check-list">
+            <li>Define responsibilities and escalation steps</li>
+            <li>Review incident reporting arrangements</li>
+            <li>Strengthen preparedness and communication</li>
+          </ul>
+        </div>
+
+        <a href="#contact" class="btn btn-primary">Find the right approach <span>↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- All five specified image paths are used in the site -->
+  <section class="section" id="gallery" style="background:rgba(255,255,255,.015)">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Visual portfolio</span>
+        <h2>Designed for a <span class="gradient-text">safer environment.</span></h2>
+        <p>Explore our security-focused visual collection. Select any image to view it at full size.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <button class="gallery-item wide reveal" data-image="https://app.tanimawoai.com/api/codelab/img/107b831314c77269.jpg" data-caption="Security operations" aria-label="View security operations image">
+          <img src="https://app.tanimawoai.com/api/codelab/img/107b831314c77269.jpg" alt="Security operations and professional protection" loading="lazy">
+          <span class="gallery-caption"><strong>Security operations</strong><small>Professional protection</small></span>
+        </button>
+
+        <button class="gallery-item reveal reveal-delay-1" data-image="https://app.tanimawoai.com/api/codelab/img/e210150420fe5e6f.jpg" data-caption="Security strategy" aria-label="View security strategy image">
+          <img src="https://app.tanimawoai.com/api/codelab/img/e210150420fe5e6f.jpg" alt="Security strategy visual" loading="lazy">
+          <span class="gallery-caption"><strong>Security strategy</strong><small>Plan with purpose</small></span>
+        </button>
+
+        <button class="gallery-item reveal" data-image="https://app.tanimawoai.com/api/codelab/img/020086e67978df30.jpg" data-caption="Premises protection" aria-label="View premises protection image">
+          <img src="https://app.tanimawoai.com/api/codelab/img/020086e67978df30.jpg" alt="Premises protection and security planning" loading="lazy">
+          <span class="gallery-caption"><strong>Premises protection</strong><small>Security by design</small></span>
+        </button>
+
+        <button class="gallery-item reveal reveal-delay-1" data-image="https://app.tanimawoai.com/api/codelab/img/09d87b258c8a065c.jpg" data-caption="A secure environment" aria-label="View secure environment image">
+          <img src="https://app.tanimawoai.com/api/codelab/img/09d87b258c8a065c.jpg" alt="Secure environment and professional security" loading="lazy">
+          <span class="gallery-caption"><strong>A secure environment</strong><small>Awareness and readiness</small></span>
+        </button>
+
+        <button class="gallery-item wide reveal reveal-delay-2" data-image="https://app.tanimawoai.com/api/codelab/img/aa25717405d4b9a3.jpg" data-caption="FALCON2X Security Services" aria-label="View FALCON2X company logo">
+          <img src="https://app.tanimawoai.com/api/codelab/img/aa25717405d4b9a3.jpg" alt="FALCON2X Security Services company logo" loading="lazy">
+          <span class="gallery-caption"><strong>FALCON2X identity</strong><small>Professional security services</small></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- How we work -->
+  <section class="section">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="eyebrow">How we work</span>
+        <h2>A considered process.<br><span class="gradient-text">Clear next steps.</span></h2>
+        <p>Good security decisions begin with understanding the environment and end with a practical plan.</p>
+      </div>
+
+      <div class="process-grid">
+        <article class="process-card reveal">
+          <h3>Understand</h3>
+          <p>Learn about your property, operations, priorities and specific concerns.</p>
+        </article>
+        <article class="process-card reveal reveal-delay-1">
+          <h3>Assess</h3>
+          <p>Review the information provided and identify relevant areas of exposure.</p>
+        </article>
+        <article class="process-card reveal reveal-delay-2">
+          <h3>Plan</h3>
+          <p>Discuss proportionate options, priorities and practical improvements.</p>
+        </article>
+        <article class="process-card reveal reveal-delay-3">
+          <h3>Review</h3>
+          <p>Clarify responsibilities and identify what should be checked or improved next.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="section" id="faq" style="background:rgba(255,255,255,.015)">
+    <div class="container faq-layout">
+      <div class="reveal">
+        <span class="eyebrow">Frequently asked questions</span>
+        <h2>Questions answered.<br><span class="gradient-text">Confidence starts here.</span></h2>
+        <p>Learn more about our approach before starting a conversation with FALCON2X.</p>
+        <a href="#contact" class="btn btn-outline">Ask us a question <span>↗</span></a>
+      </div>
+
+      <div class="faq-list reveal reveal-delay-1">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            What services does FALCON2X provide?
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-answer"><div><p>Our website outlines security consulting, risk assessment, access control planning, surveillance support, premises security and security procedure reviews. Contact us to confirm which services are currently available for your requirements.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Can I request a security assessment?
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-answer"><div><p>Yes. Use the contact form to describe your property or business, the concerns you would like to address and your preferred way to be contacted. We can discuss the appropriate next steps.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Do you work with businesses and private properties?
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-answer"><div><p>The website is designed to receive enquiries from both business and property clients. Confirm the service scope, location and availability directly with the company before making arrangements.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            How do I request a quotation?
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-answer"><div><p>Submit an enquiry with your service requirements, general location and any important constraints. The company can then review your request and discuss suitable next steps and any applicable costs.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Is this website an emergency response service?
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-answer"><div><p>No emergency response capability or dispatch service is promised by this website. If you face immediate danger, contact the appropriate local emergency services.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact form: validated in JavaScript, then opens the user's email app -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-panel reveal">
+        <div class="contact-info">
+          <span class="eyebrow">Start a conversation</span>
+          <h2>Let's discuss your <span class="gradient-text">security needs.</span></h2>
+          <p>Tell us what you need to protect and what challenges you are facing. Send an enquiry to begin the conversation.</p>
+
+          <div class="contact-detail">
+            <span>✉</span>
+            <div>
+              <strong>General enquiries</strong><br>
+              <a href="mailto:YOUR-BUSINESS-EMAIL@example.com?subject=Security%20Enquiry">Send a security enquiry ↗</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <span>◈</span>
+            <div>
+              <strong>Professional approach</strong><br>
+              <span style="color:var(--muted)">Clear communication. Practical next steps.</span>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <span>⌖</span>
+            <div>
+              <strong>Service availability</strong><br>
+              <span style="color:var(--muted)">Confirm coverage and availability directly.</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="fullName">Full name *</label>
+              <input id="fullName" name="fullName" autocomplete="name" placeholder="Your full name" required minlength="2" maxlength="100">
+              <span class="form-error" id="nameError"></span>
+            </div>
+            <div class="field">
+              <label for="email">Email address *</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="160">
+              <span class="form-error" id="emailError"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="service">Service of interest *</label>
+              <select id="service" name="service" required>
+                <option value="">Select a service</option>
+                <option>Security Consulting</option>
+                <option>Access Control Planning</option>
+                <option>Risk Assessment</option>
+                <option>Surveillance Support</option>
+                <option>Premises Security</option>
+                <option>Security Procedures</option>
+                <option>General Enquiry</option>
+              </select>
+              <span class="form-error" id="serviceError"></span>
+            </div>
+            <div class="field">
+              <label for="location">General location</label>
+              <input id="location" name="location" placeholder="City or region" maxlength="120">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">How can we help? *</label>
+            <textarea id="message" name="message" placeholder="Describe your requirements. Please do not include passwords, access codes or sensitive security details." required minlength="15" maxlength="3000"></textarea>
+            <span class="form-error" id="messageError"></span>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Prepare my enquiry <span>↗</span></button>
+          <p class="privacy-note">Submitting opens your email application with your enquiry prepared. This demo form does not send or store information on a server.</p>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-layout">
+    <a href="#home" class="brand" aria-label="FALCON2X home">
+      <img class="brand-logo" src="https://app.tanimawoai.com/api/codelab/img/aa25717405d4b9a3.jpg" alt="FALCON2X logo" loading="lazy">
+      <span class="brand-name">FALCON2X<small>SECURITY SERVICES</small></span>
+    </a>
+    <p>© <span id="year"></span> FALCON2X SECURITY SERVICES. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#faq">FAQs</a>
+      <a href="mailto:YOUR-BUSINESS-EMAIL@example.com?subject=Website%20Enquiry">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<!-- Accessible image lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-size gallery image">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close image viewer">×</button>
+  <img id="lightboxImage" src="" alt="">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Sticky header, back-to-top button and active navigation state.
+  const header = document.getElementById("siteHeader");
+  const backTop = document.getElementById("backTop");
+  const navLinks = document.getElementById("navLinks");
+  const menuToggle = document.getElementById("menuToggle");
+  const navAnchors = [...navLinks.querySelectorAll('a[href^="#"]')];
+
+  function updateScrollUI() {
+    header.classList.toggle("scrolled", window.scrollY > 25);
+    backTop.classList.toggle("show", window.scrollY > 550);
+  }
+
+  window.addEventListener("scroll", updateScrollUI, { passive: true });
+  updateScrollUI();
+
+  function closeMenu() {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
+    document.body.classList.remove("menu-open");
+  }
+
+  menuToggle.addEventListener("click", () => {
+    const open = menuToggle.getAttribute("aria-expanded") !== "true";
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+    navLinks.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
+  });
+
+  navAnchors.forEach(link => link.addEventListener("click", closeMenu));
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeMenu();
+      closeLightbox();
+    }
+  });
+
+  backTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+
+  // Highlight the navigation link for the section in view.
+  if ("IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navAnchors.forEach(link => {
+          const active = link.getAttribute("href") === "#" + entry.target.id;
+          link.classList.toggle("active", active);
+        });
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+
+    document.querySelectorAll("main section[id]").forEach(section => {
+      sectionObserver.observe(section);
+    });
+  }
+
+  // Fade sections in as they enter the viewport.
+  const revealElements = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+  } else {
+    revealElements.forEach(el => el.classList.add("visible"));
+  }
+
+  // Animate statistics once, rather than on every scroll.
+  const counters = document.querySelectorAll(".count");
+
+  function animateCounter(element) {
+    const target = Number(element.dataset.target);
+    if (reduceMotion) {
+      element.textContent = target;
+      return;
+    }
+    const duration = 1300;
+    const start = performance.now();
+
+    function frame(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      element.textContent = Math.round(target * eased);
+      if (progress < 1) requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  if ("IntersectionObserver" in window) {
+    const countObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          countObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .5 });
+
+    counters.forEach(counter => countObserver.observe(counter));
+  } else {
+    counters.forEach(animateCounter);
+  }
+
+  // 3D tilt and cursor-following shine for desktop pointer devices.
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll(".tilt-card").forEach(card => {
+      card.addEventListener("pointermove", event => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        const rotateY = (x - .5) * 8;
+        const rotateX = (.5 - y) * 8;
+
+        card.style.transform =
+          `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        card.style.setProperty("--mx", `${x * 100}%`);
+        card.style.setProperty("--my", `${y * 100}%`);
+      });
+
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+      });
+    });
+
+    const frame = document.getElementById("heroImageFrame");
+    const visual = document.getElementById("heroVisual");
+
+    visual.addEventListener("pointermove", event => {
+      const rect = visual.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      frame.style.transform =
+        `rotateY(${x * 12}deg) rotateX(${-y * 10}deg)`;
+    });
+
+    visual.addEventListener("pointerleave", () => {
+      frame.style.transform = "";
+    });
+  }
+
+  // Canvas particle field with subtle pointer attraction.
+  const canvas = document.getElementById("heroCanvas");
+  const ctx = canvas.getContext("2d");
+  let particles = [];
+  let canvasWidth = 0;
+  let canvasHeight = 0;
+  let pointer = { x: -1000, y: -1000 };
+  let animationId = 0;
+
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvasWidth = rect.width;
+    canvasHeight = rect.height;
+    canvas.width = Math.floor(canvasWidth * dpr);
+    canvas.height = Math.floor(canvasHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const amount = Math.min(100, Math.max(25, Math.floor(canvasWidth / 12)));
+    particles = Array.from({ length: amount }, () => ({
+      x: Math.random() * canvasWidth,
+      y: Math.random() * canvasHeight,
+      vx: (Math.random() - .5) * .3,
+      vy: (Math.random() - .5) * .3,
+      size: Math.random() * 1.8 + .5
+    }));
+  }
+
+  function drawCanvas() {
+    ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.x < 0 || p.x > canvasWidth) p.vx *= -1;
+      if (p.y < 0 || p.y > canvasHeight) p.vy *= -1;
+
+      // Keep the interaction subtle so the background stays calm.
+      const dx = pointer.x - p.x;
+      const dy = pointer.y - p.y;
+      const distance = Math.hypot(dx, dy);
+
+      if (distance < 130 && distance > 0) {
+        p.x -= dx / distance * .12;
+        p.y -= dy / distance * .12;
+      }
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(131,240,255,.7)";
+      ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const q = particles[j];
+        const d = Math.hypot(q.x - p.x, q.y - p.y);
+        if (d < 105) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = `rgba(75,188,255,${.12 * (1 - d / 105)})`;
+          ctx.lineWidth = .7;
+          ctx.stroke();
+        }
+      }
+    }
+
+    animationId = requestAnimationFrame(drawCanvas);
+  }
+
+  if (!reduceMotion && ctx) {
+    resizeCanvas();
+    drawCanvas();
+
+    canvas.addEventListener("pointermove", event => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = event.clientX - rect.left;
+      pointer.y = event.clientY - rect.top;
+    });
+
+    canvas.addEventListener("pointerleave", () => {
+      pointer.x = -1000;
+      pointer.y = -1000;
+    });
+
+    window.addEventListener("resize", resizeCanvas, { passive: true });
+
+    // Pause canvas work while the page is hidden.
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        cancelAnimationFrame(animationId);
+      } else if (!reduceMotion) {
+        animationId = requestAnimationFrame(drawCanvas);
+      }
+    });
+  }
+
+  // Typing headline: static text remains if reduced motion is requested.
+  const typingText = document.getElementById("typingText");
+  const words = ["compromise.", "risk.", "responsibility.", "preparedness."];
+  let wordIndex = 0;
+  let letterIndex = words[0].length;
+  let deleting = false;
+  let typingTimer;
+
+  function typeHeadline() {
+    if (reduceMotion || document.hidden) return;
+
+    const word = words[wordIndex];
+
+    if (!deleting) {
+      letterIndex++;
+      typingText.textContent = word.slice(0, letterIndex);
+
+      if (letterIndex >= word.length) {
+        deleting = true;
+        typingTimer = setTimeout(typeHeadline, 1800);
+        return;
+      }
+    } else {
+      letterIndex--;
+      typingText.textContent = word.slice(0, letterIndex);
+
+      if (letterIndex <= 0) {
+        deleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+      }
+    }
+
+    typingTimer = setTimeout(typeHeadline, deleting ? 48 : 85);
+  }
+
+  if (!reduceMotion) {
+    typingTimer = setTimeout(typeHeadline, 2600);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) clearTimeout(typingTimer);
+    else if (!reduceMotion) typingTimer = setTimeout(typeHeadline, 1000);
+  });
+
+  // Accessible tabs with arrow-key navigation.
+  const tabButtons = [...document.querySelectorAll(".tab-btn")];
+
+  function activateTab(button, focus = false) {
+    tabButtons.forEach(tab => {
+      const active = tab === button;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
+    });
+    if (focus) button.focus();
+  }
+
+  tabButtons.forEach((button, index) => {
+    button.addEventListener("click", () => activateTab(button));
+
+    button.addEventListener("keydown", event => {
+      let nextIndex = index;
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % tabButtons.length;
+      else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;
+      else return;
+
+      event.preventDefault();
+      activateTab(tabButtons[nextIndex], true);
+    });
+  });
+
+  // FAQ accordion: open one answer at a time.
+  document.querySelectorAll(".faq-question").forEach(button => {
+    button.addEventListener("click", () => {
+      const wasExpanded = button.getAttribute("aria-expanded") === "true";
+
+      document.querySelectorAll(".faq-question").forEach(other => {
+        other.setAttribute("aria-expanded", "false");
+      });
+
+      button.setAttribute("aria-expanded", String(!wasExpanded));
+    });
+  });
+
+  // Gallery lightbox with Escape and focus restoration.
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImage = document.getElementById("lightboxImage");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxClose = document.getElementById("lightboxClose");
+  let previousFocus = null;
+
+  function openLightbox(button) {
+    previousFocus = button;
+    lightboxImage.src = button.dataset.image;
+    lightboxImage.alt = button.querySelector("img").alt;
+    lightboxCaption.textContent = button.dataset.caption;
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+    lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox.classList.contains("open")) return;
+    lightbox.classList.remove("open");
+    lightboxImage.src = "";
+    document.body.style.overflow = "";
+    if (previousFocus) previousFocus.focus();
+  }
+
+  document.querySelectorAll(".gallery-item").forEach(button => {
+    button.addEventListener("click", () => openLightbox(button));
+  });
+
+  lightboxClose.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  // Contact validation before preparing an email.
+  const form = document.getElementById("contactForm");
+  const status = document.getElementById("formStatus");
+
+  const fields = {
+    fullName: {
+      error: document.getElementById("nameError"),
+      message: "Enter your name using at least 2 characters."
+    },
+    email: {
+      error: document.getElementById("emailError"),
+      message: "Enter a valid email address."
+    },
+    service: {
+      error: document.getElementById("serviceError"),
+      message: "Choose a service of interest."
+    },
+    message: {
+      error: document.getElementById("messageError"),
+      message: "Please provide at least 15 characters."
+    }
+  };
+
+  function validateField(id) {
+    const input = document.getElementById(id);
+    const config = fields[id];
+    let valid = input.checkValidity();
+
+    if (id === "fullName") {
+      valid = input.value.trim().length >= 2 && input.value.trim().length <= 100;
+    }
+    if (id === "email") {
+      valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(input.value.trim());
+    }
+    if (id === "message") {
+      valid = input.value.trim().length >= 15 && input.value.trim().length <= 3000;
+    }
+
+    config.error.textContent = valid ? "" : config.message;
+    input.setAttribute("aria-invalid", String(!valid));
+    return valid;
+  }
+
+  Object.keys(fields).forEach(id => {
+    const input = document.getElementById(id);
+    input.addEventListener("blur", () => validateField(id));
+    input.addEventListener("input", () => {
+      if (fields[id].error.textContent) validateField(id);
+      status.textContent = "";
+    });
+    input.addEventListener("change", () => {
+      if (fields[id].error.textContent) validateField(id);
+    });
+  });
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    status.textContent = "";
+
+    const ids = Object.keys(fields);
+    const valid = ids.map(validateField).every(Boolean);
+
+    if (!valid) {
+      const firstInvalid = ids.find(id => !validateField(id));
+      document.getElementById(firstInvalid).focus();
+      status.textContent = "Please correct the highlighted fields.";
+      return;
+    }
+
+    // This is a mailto form, not a server-side submission.
+    const recipient = "YOUR-BUSINESS-EMAIL@example.com";
+
+    if (recipient.includes("YOUR-BUSINESS-EMAIL")) {
+      status.textContent = "Before using this form, replace YOUR-BUSINESS-EMAIL@example.com in the HTML with your real business email address.";
+      return;
+    }
+
+    const data = new FormData(form);
+    const subject = "Security Enquiry — FALCON2X Website";
+    const body = [
+      "FALCON2X SECURITY SERVICES — Website Enquiry",
+      "",
+      "Name: " + data.get("fullName").trim(),
+      "Email: " + data.get("email").trim(),
+      "Service: " + data.get("service"),
+      "Location: " + (data.get("location").trim() || "Not provided"),
+      "",
+      "Message:",
+      data.get("message").trim()
+    ].join("\n");
+
+    const mailto = "mailto:" + recipient +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+
+    status.textContent = "Your email application will open with your enquiry prepared. Review it and press Send.";
+    window.location.href = mailto;
+  });
+
+  // Automatically keep the copyright year current.
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
